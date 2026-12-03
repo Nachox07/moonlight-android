@@ -404,6 +404,25 @@ public class KeyboardTranslator implements InputManager.InputDeviceListener {
                 translated = 0x6E;
                 break;
 
+            // Media keys, as Windows virtual-key codes
+            case KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE:
+            case KeyEvent.KEYCODE_MEDIA_PLAY:
+            case KeyEvent.KEYCODE_MEDIA_PAUSE:
+                translated = 0xB3; // VK_MEDIA_PLAY_PAUSE
+                break;
+
+            case KeyEvent.KEYCODE_MEDIA_NEXT:
+                translated = 0xB0; // VK_MEDIA_NEXT_TRACK
+                break;
+
+            case KeyEvent.KEYCODE_MEDIA_PREVIOUS:
+                translated = 0xB1; // VK_MEDIA_PREV_TRACK
+                break;
+
+            case KeyEvent.KEYCODE_MEDIA_STOP:
+                translated = 0xB2; // VK_MEDIA_STOP
+                break;
+
             default:
                 translated = 0;
             }
