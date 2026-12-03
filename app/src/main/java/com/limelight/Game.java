@@ -2121,7 +2121,7 @@ public class Game extends AppCompatActivity implements SurfaceHolder.Callback,
             }
 
             conn.sendKeyboardInput(translated, KeyboardPacket.KEY_DOWN, getModifierState(event),
-                    keyboardTranslator.hasNormalizedMapping(event.getKeyCode(), deviceId) ? 0 : MoonBridge.SS_KBE_FLAG_NON_NORMALIZED);
+                    keyFlags(translated, event.getKeyCode(), deviceId));
         }
 
         return true;
@@ -2194,7 +2194,7 @@ public class Game extends AppCompatActivity implements SurfaceHolder.Callback,
             }
 
             conn.sendKeyboardInput(translated, KeyboardPacket.KEY_UP, getModifierState(event),
-                    keyboardTranslator.hasNormalizedMapping(event.getKeyCode(), deviceId) ? 0 : MoonBridge.SS_KBE_FLAG_NON_NORMALIZED);
+                    keyFlags(translated, event.getKeyCode(), deviceId));
         }
 
         return true;
@@ -4361,4 +4361,15 @@ public class Game extends AppCompatActivity implements SurfaceHolder.Callback,
         return null;
     }
 
+
+    // Media and volume keys (VK 0xAD-0xB7) have no plain scancode: a host that turns a
+    // normalized key into a scancode sends them as letters (play/pause becomes G). Mark them
+    // non-normalized so the host can send the virtual-key code itself.
+    private byte keyFlags(short translated, int keyCode, int deviceId) {
+        int vk = translated & 0xFF;
+        if (vk >= 0xAD && vk <= 0xB7) {
+            return MoonBridge.SS_KBE_FLAG_NON_NORMALIZED;
+        }
+        return keyboardTranslator.hasNormalizedMapping(keyCode, deviceId) ? 0 : MoonBridge.SS_KBE_FLAG_NON_NORMALIZED;
+    }
 }
