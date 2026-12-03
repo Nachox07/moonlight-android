@@ -16,7 +16,10 @@ public class KeyboardAccessibilityService extends AccessibilityService {
     private final static List BLACKLIST_KEYS = Arrays.asList(
             KeyEvent.KEYCODE_VOLUME_UP,
             KeyEvent.KEYCODE_VOLUME_DOWN,
-            KeyEvent.KEYCODE_POWER
+            KeyEvent.KEYCODE_POWER,
+            // The host can't receive these; let the TV adjust its own brightness.
+            KeyEvent.KEYCODE_BRIGHTNESS_UP,
+            KeyEvent.KEYCODE_BRIGHTNESS_DOWN
     );
 
     @Override
