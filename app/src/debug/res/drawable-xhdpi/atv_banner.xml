@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Google TV banner (320x180): night sky with a crescent moon and stars. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="320dp" android:height="180dp"
+    android:viewportWidth="320" android:viewportHeight="180">
+    <path android:fillColor="@color/selene_night" android:pathData="M0,0h320v180h-320z"/>
+    <path android:fillColor="#2A1F6B" android:pathData="M160,90 m-150,0 a150,90 0 1,0 300,0 a150,90 0 1,0 -300,0"/>
+    <path android:fillColor="#F3E9C6" android:pathData="M160,38 a52,52 0 1,0 0.01,0 z"/>
+    <path android:fillColor="#2A1F6B" android:pathData="M180,30 a46,46 0 1,0 0.01,0 z"/>
+    <path android:fillColor="#F3E9C6" android:pathData="M214,96 l2.4,5 5,2.4 -5,2.4 -2.4,5 -2.4,-5 -5,-2.4 5,-2.4 z"/>
+    <path android:fillColor="#B9A8F0" android:pathData="M200,124 l1.6,3.4 3.4,1.6 -3.4,1.6 -1.6,3.4 -1.6,-3.4 -3.4,-1.6 3.4,-1.6 z"/>
+    <path android:fillColor="#B9A8F0" android:pathData="M84,50 l1.4,3 3,1.4 -3,1.4 -1.4,3 -1.4,-3 -3,-1.4 3,-1.4 z"/>
+    <path android:fillColor="#8E7FD6" android:pathData="M250,44 l1,2 2,1 -2,1 -1,2 -1,-2 -2,-1 2,-1 z"/>
+    <path android:fillColor="#8E7FD6" android:pathData="M66,132 l1,2 2,1 -2,1 -1,2 -1,-2 -2,-1 2,-1 z"/>
+</vector>
